@@ -19,7 +19,10 @@ form.addEventListener('submit', (event) => {
         name: text,
         price: +textNumber,
     }
-    items.push(purchase)
+
+    if (text && textNumber !== '') {
+        items.push(purchase)
+    }
     render()
     let itemsAsString = JSON.stringify(items)
     localStorage.setItem('purchases', itemsAsString)
